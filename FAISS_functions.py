@@ -10,21 +10,47 @@ CACHE_DIR = "./cache"
 
 
 
-def get_faiss_index_path(video_id):
-	return os.path.join(CACHE_DIR, f"{video_id}_faiss_index")
+def get_faiss_index_path(video_id, size=None):
+	if size:
+		return os.path.join(CACHE_DIR, f"{video_id}_faiss_index_{size}_chunks")
+	else:
+		return os.path.join(CACHE_DIR, f"{video_id}_faiss_index")
 
 
-def create_faiss_index(chunks, embedding_model, video_id=None):
+# def create_faiss_index(chunks, embedding_model, video_id=None):
+# 	"""Creates a FAISS index from chunks. Saves to disk if video_id is given.
+# 	   Loads from disk on subsequent calls for the same video."""
+# 	if video_id:
+# 		index_path = get_faiss_index_path(video_id)
+# 		if os.path.exists(index_path):
+# 			print(f"[+] Loading FAISS index from cache: {index_path}")
+# 			return FAISS.load_local(index_path, embedding_model, allow_dangerous_deserialization=True)
+
+# 	print("[+] Creating FAISS Index...")
+# 	# faiss_index = FAISS.from_texts(chunks, embedding_model)
+# 	faiss_index = FAISS.from_documents(chunks, embedding_model)
+
+# 	if video_id:
+# 		faiss_index.save_local(index_path)
+# 		print(f"[+] FAISS index saved to: {index_path}")
+
+# 	return faiss_index
+
+def create_faiss_index(chunks, embedding_model, video_id=None, size=None):
 	"""Creates a FAISS index from chunks. Saves to disk if video_id is given.
 	   Loads from disk on subsequent calls for the same video."""
 	if video_id:
-		index_path = get_faiss_index_path(video_id)
+		if size:
+			index_path = get_faiss_index_path(video_id, size)
+		else:
+			index_path = get_faiss_index_path(video_id)
 		if os.path.exists(index_path):
 			print(f"[+] Loading FAISS index from cache: {index_path}")
 			return FAISS.load_local(index_path, embedding_model, allow_dangerous_deserialization=True)
 
 	print("[+] Creating FAISS Index...")
-	faiss_index = FAISS.from_texts(chunks, embedding_model)
+	# faiss_index = FAISS.from_texts(chunks, embedding_model)
+	faiss_index = FAISS.from_documents(chunks, embedding_model)
 
 	if video_id:
 		faiss_index.save_local(index_path)
@@ -67,21 +93,42 @@ def create_summary_chain(llm, prompt):
 	return prompt | llm | StrOutputParser()
 
 
+# def retrieve(query, faiss_index, k=7):
+# 	print("[+] Retrieve Function...")
+# 	relevant_context = faiss_index.similarity_search(query, k=k)
+# 	return relevant_context
+
 def retrieve(query, faiss_index, k=7):
-	print("[+] Retrieve Function...")
-	relevant_context = faiss_index.similarity_search(query, k=k)
-	return relevant_context
+	print("[+] Retrieve function...")
+	results = faiss_index.similarity_search_with_score(query, k=k)
+	for doc, score in results:
+		print(f"\nScore: {score}\nContent: {doc.page_content}\nMetadat: {doc.metadata}")
+	return [doc for doc, score in results]
 
 
 def create_qa_prompt_template():
 	print("[+] Creating QA Prompt Template...")
 	qa_template = """
-	You are an expert assistant providing detailed answers based on the following video content.
+	You are an expert assistant answering questions about YouTube videos.
+	
+	You will receive relevant video context containing timestamps and transcript text.
 
-	Relevant Video Context: {context}
+	Instructions:
+	1. Answer the user's question using the provided context.
+	2. Include relevant timestamps in your answer.
+	3. Only use timestamps provided in the context. Never invent timestamps.
+	4. If multiple sections are relevant, include their respective timestamps.
+	5. If the answer cannot be found in the provided context, clearly say so.
+	6. Keep your answer clear, accurate and informative.
+	7. Presnet timestamps in format [MM:SS] or [HH:MM:SS] for videos over one hour.
 
-	Based on the above context, please answer the following question:
-	Question: {question}
+	Relevant Video Context:
+	{context}
+
+	Question:
+	{question}
+
+	Answer:
 	"""
 	prompt_template = PromptTemplate(
 		input_variables=["context", "question"],
@@ -98,6 +145,25 @@ def create_qa_chain(llm, prompt_template, verbose=True):
 def generate_answer(question, faiss_index, qa_chain, k=7):
 	print("[+] Generate Answer ...")
 	relevant_context = retrieve(question, faiss_index, k=k)
-	context = "\n\n".join(doc.page_content for doc in relevant_context)
-	answer = qa_chain.invoke({"context": context, "question": question})
+	context = "\n\n".join(
+		f"[Timestamp: {format_timestamp(doc.metadata['start'])} - "
+		f"{format_timestamp(doc.metadata['end'])}]\n"
+		f"{doc.page_content}"
+		for doc in relevant_context
+	)
+	answer = qa_chain.invoke({
+		"context": context, 
+		"question": question
+	})
 	return answer
+
+def format_timestamp(seconds):
+	total_seconds = int(seconds)
+
+	hours, remainder = divmod(total_seconds, 3600)
+	minutes, secs = divmod(remainder, 60)
+
+	if hours:
+		return f"{hours:02d}:{minutes:02d}:{secs:02d}"
+
+	return f"{minutes:02d}:{secs:02d}"

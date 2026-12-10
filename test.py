@@ -1,31 +1,43 @@
-import re
-from youtube_transcript_api import YouTubeTranscriptApi
-from langchain_text_splitters import RecursiveCharacterTextSplitter
+from preprocess_functions import *
 
-ytt_api = YouTubeTranscriptApi()
+def average_chunk_length(chunks):
+    return sum(len(chunk.page_content) for chunk in chunks) / len(chunks)
 
-def get_video_id(url):    
-	print("[+] get_video_url()")
-	pattern = r'https:\/\/www\.youtube\.com\/watch\?v=([a-zA-Z0-9_-]{11})'
-	match = re.search(pattern, url)
-	return match.group(1) if match else None
 
-def get_transcript(url):
-	print("[+] get_transcript()")
-	video_id = get_video_id(url)
-	transcripts = ytt_api.list(video_id)
+video_url = "https://www.youtube.com/watch?v=ujeEIbu_JxE"
 
-	transcript = ""
-	for t in transcripts:
-		if t.language_code in ['en', 'hi']:
-			if t.is_generated:
-				if len(transcript) == 0:
-					transcript = t.fetch()
-		else:
-			transcript = t.fetch()
-			break
-	return transcript if transcript else None
-	
-tscript = get_transcript(input("URL: "))
+video_id = get_video_id(video_url)
+print(f"Video URL: {video_url} | Video ID: {video_id}")
 
-print(tscript)
+transcript = get_transcript(video_url)
+
+processed_transcript = process(transcript)
+
+# Experiment A: Small chunks
+chunks_small = chunk_transcript(
+    processed_transcript,
+    chunk_size=100,
+    chunk_overlap=10
+)
+
+# Experiment B: Current baseline
+chunks_medium = chunk_transcript(
+    processed_transcript,
+    chunk_size=200,
+    chunk_overlap=20
+)
+
+# Experiment C: Large chunks
+chunks_large = chunk_transcript(
+    processed_transcript,
+    chunk_size=500,
+    chunk_overlap=50
+)
+
+print("Small chunks:", len(chunks_small))
+print("Medium chunks:", len(chunks_medium))
+print("Large chunks:", len(chunks_large))
+
+print("Average Small:", average_chunk_length(chunks_small))
+print("Average Medium:", average_chunk_length(chunks_medium))
+print("Average Large:", average_chunk_length(chunks_large))

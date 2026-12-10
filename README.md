@@ -1,128 +1,180 @@
 # 🎬 YTBot — YouTube Video Summarizer & Q&A
 
-A local AI-powered app that summarizes YouTube videos and answers questions about them — using Google Gemini for language, HuggingFace embeddings for semantic search, and FAISS for fast retrieval. Built with Gradio for a simple browser UI.
+YTBot is an AI-powered application that summarizes YouTube videos and answers questions about their content. It combines transcript processing, semantic retrieval, and Google Gemini to provide timestamp-aware answers grounded in a video's transcript.
 
----
+The application uses **Gradio** for its interface, **LangChain** to orchestrate the retrieval and question-answering workflow, **Hugging Face sentence-transformer embeddings** to represent transcript chunks, and **FAISS** for vector similarity search.
 
 ## Features
 
-- **Summarize any YouTube video** from its transcript in seconds
-- **Ask questions** about the video content using RAG (Retrieval-Augmented Generation)
-- **Smart caching** — transcripts and FAISS indexes are saved to disk so nothing is recomputed on subsequent runs
-- **Multilingual support** — handles English and Hindi transcripts
+- **Video Summarization:** Generate concise summaries from available YouTube transcripts.
+- **Transcript-Grounded Q&A:** Ask questions about video content using Retrieval-Augmented Generation (RAG).
+- **Timestamp-Aware Retrieval:** Preserve transcript timestamps in retrieved passages to help identify relevant sections of a video.
+- **Semantic Search:** Generate embeddings for transcript chunks and retrieve relevant content using FAISS.
+- **Persistent Caching:** Store processed transcripts and FAISS indexes locally to avoid repeated processing.
+- **Multilingual Support:** Supports videos with available English and Hindi transcripts.
+- **Model Reusability:** Initialize and reuse LLM and embedding components during an application session.
 
----
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Language | Python |
+| Interface | Gradio |
+| LLM | Google Gemini (`gemini-2.5-flash-lite`) |
+| LLM Framework | LangChain / LCEL |
+| Embeddings | `sentence-transformers/all-MiniLM-L6-v2` |
+| Vector Database | FAISS (CPU) |
+| Transcript Retrieval | YouTube Transcript API |
+| Configuration | python-dotenv |
+
+## How It Works
+
+1. **Video Input:** The user provides a YouTube URL.
+2. **Video Identification:** Extract the video ID to identify and organize cached data.
+3. **Transcript Extraction:** Retrieve the available transcript using the YouTube Transcript API.
+4. **Preprocessing:** Process the transcript and divide it into smaller chunks for efficient retrieval.
+5. **Summarization:** Pass the transcript to Gemini to generate a concise summary.
+6. **Embedding Generation:** Convert transcript chunks into vector embeddings using the Hugging Face embedding model.
+7. **Vector Indexing:** Store the embeddings in a FAISS index for semantic similarity search.
+8. **Question Answering:** Retrieve relevant transcript chunks based on the user's question and pass the retrieved context to Gemini to generate an answer.
+9. **Timestamp Preservation:** Retain transcript timing metadata so retrieved passages can be associated with their corresponding video timestamps.
+
+## Retrieval Evaluation
+
+The retrieval pipeline was evaluated using ranking and relevance metrics to measure how effectively the system retrieves useful transcript chunks.
+
+| Metric | Result |
+|---|---:|
+| Precision@3 | 51.11% |
+| Recall@5 | 70.33% |
+| MRR@5 | 74.67% |
+
+These metrics evaluate retrieval effectiveness rather than the factual accuracy of generated answers or the quality of summaries.
+
+## Performance Optimization and Caching
+
+YTBot implements local caching to minimize redundant processing for previously accessed videos.
+
+| Component | Storage Location | Purpose |
+|---|---|---|
+| Processed Transcript | `cache/<video_id>_transcript.txt` | Reuse previously fetched and processed transcripts |
+| FAISS Index | `cache/<video_id>_faiss_index/` | Avoid rebuilding vector indexes |
+| LLM and Embedding Models | In-memory singleton | Avoid repeated model initialization during a session |
+
+**Performance Improvement:** Local caching reduced repeat-request latency by approximately **75%** in the measured workflow.
+
+Actual performance depends on the video, cache state, hardware, and network conditions.
+
+To force a refresh, delete the corresponding video's transcript and FAISS index from the `cache/` directory.
 
 ## Project Structure
 
-```
-ytbot/
-├── ytbot.py                  # Main app — Gradio UI and button logic
-├── preprocess_functions.py   # Transcript fetching, processing, chunking
-├── setup_functions.py        # Model and embedding initialization (singleton)
-├── FAISS_functions.py        # Vector index creation, retrieval, QA chain
-├── .env                      # Your API keys (not committed)
+```text
+YoutubeSummarizer/
+├── ytbot.py                  # Main application and Gradio interface
+├── preprocess_functions.py   # Transcript retrieval, preprocessing, and chunking
+├── setup_functions.py        # LLM and embedding model initialization
+├── FAISS_functions.py        # FAISS indexing, retrieval, and QA workflow
+├── .env                      # Local API key configuration (not committed)
 ├── requirements.txt          # Python dependencies
-└── cache/                    # Auto-created; stores transcripts and FAISS indexes
-    ├── <video_id>_transcript.txt
-    └── <video_id>_faiss_index/
+├── cache/                    # Locally generated transcript and FAISS cache
+│   ├── <video_id>_transcript.txt
+│   └── <video_id>_faiss_index/
+└── README.md
 ```
 
----
+## Getting Started
 
-## Quickstart
+### Prerequisites
 
-### 1. Clone the repo
+- Python installed on your system.
+- A Google Gemini API key.
+- A YouTube video with an available English or Hindi transcript.
+
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/ytbot.git
-cd ytbot
+git clone <your-repository-url>
+cd YoutubeSummarizer
 ```
 
-### 2. Install dependencies
+Replace `<your-repository-url>` with your Git repository URL.
+
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it:
+
+**Windows PowerShell:**
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux:**
+
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Set up your API key
+### 4. Configure API Key
 
 Create a `.env` file in the project root:
 
 ```env
-GEMINI_API_KEY=your_google_gemini_api_key_here
+GEMINI_API_KEY=your_gemini_api_key
 ```
 
-Get a free Gemini API key at [aistudio.google.com](https://aistudio.google.com).
+Get your API key from [Google AI Studio](https://aistudio.google.com/).
 
-### 4. Run the app
+Keep your `.env` file private and never commit API keys to version control.
+
+### 5. Run the Application
 
 ```bash
 python ytbot.py
 ```
 
-Then open your browser at `http://localhost:7860`.
-
----
+Open the local Gradio URL displayed in your terminal (typically `http://localhost:7860`).
 
 ## How to Use
 
-1. Paste a YouTube URL into the **YouTube Video URL** field
-2. Click **Summarize Video** to get a concise summary of the video
-3. Type a question in the **Ask a Question** field and click **Ask a Question** to get an answer based on the video content
+1. Paste a YouTube URL into the video URL field.
+2. Click **Summarize Video** to generate a summary.
+3. Enter a question related to the video.
+4. Click **Ask a Question** to retrieve relevant transcript passages and generate an answer using Gemini.
 
-> The first run for a given video fetches and indexes the transcript. Every subsequent run loads it instantly from the local cache.
+The first run may take longer because the transcript needs to be fetched and the FAISS index may need to be created. Subsequent requests can reuse cached data.
 
----
+## Limitations and Notes
 
-## How Caching Works
+- Only videos with available transcripts are supported.
+- English and Hindi transcripts are supported.
+- The application does not independently transcribe audio when a transcript is unavailable.
+- Gemini API access requires a valid API key and is subject to Google's usage limits.
+- The embedding model is downloaded from Hugging Face if it is not already available locally.
+- FAISS indexes and processed transcripts are stored locally in the `cache/` directory.
 
-| Data | Stored at | When |
-|---|---|---|
-| Processed transcript | `cache/<video_id>_transcript.txt` | After first fetch |
-| FAISS vector index | `cache/<video_id>_faiss_index/` | After first Q&A |
-| LLM & embedding model | In-memory singleton | Once per session |
+## Git Ignore
 
-To force a refresh for a video, delete its files from the `cache/` folder.
+The following generated or sensitive files should generally remain outside version control:
 
----
-
-## Dependencies
-
-| Library | Purpose |
-|---|---|
-| `gradio` | Browser UI |
-| `youtube-transcript-api` | Fetching video transcripts |
-| `langchain` | LLM chains and prompt templates |
-| `langchain-google-genai` | Gemini model integration |
-| `langchain-huggingface` | HuggingFace embedding model |
-| `langchain-community` | FAISS vector store wrapper |
-| `faiss-cpu` | Vector similarity search |
-| `python-dotenv` | Loading `.env` API keys |
-
-Install all at once:
-
-```bash
-pip install gradio youtube-transcript-api langchain langchain-google-genai \
-            langchain-huggingface langchain-community faiss-cpu python-dotenv
+```gitignore
+.env
+.venv/
+__pycache__/
+*.py[cod]
+cache/
 ```
-
----
-
-## Models Used
-
-- **LLM:** `gemini-2.5-flash-lite` via Google Generative AI
-- **Embeddings:** `sentence-transformers/all-MiniLM-L6-v2` via HuggingFace
-
----
-
-## Notes
-
-- Only videos with available transcripts (auto-generated or manual) in **English or Hindi** are supported
-- The `cache/` directory is created automatically on first run — you can safely add it to `.gitignore`
-- The embedding model (~90MB) is downloaded once by HuggingFace and cached locally in `~/.cache/huggingface/`
-
----
 
 ## License
 

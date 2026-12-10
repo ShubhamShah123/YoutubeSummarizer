@@ -1,0 +1,432 @@
+[
+    {
+        "question_id": "Q01",
+        "question": "How many AWS services handle most of what companies use?",
+        "expected_answer": "Approximately 15 to 25 AWS services handle the vast majority of what companies use.",
+        "relevant_chunks": [
+            0,
+            1
+        ],
+        "relevant_timestamps": [
+            [
+                0.16,
+                13.44
+            ],
+            [
+                9.76,
+                24.88
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "AWS services"
+    },
+    {
+        "question_id": "Q02",
+        "question": "Why can memorizing all AWS services make learning AWS more confusing?",
+        "expected_answer": "AWS has over 200 services, and trying to memorize all of them can overwhelm learners and make them more confused.",
+        "relevant_chunks": [
+            0
+        ],
+        "relevant_timestamps": [
+            [
+                0.16,
+                13.44
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "AWS learning"
+    },
+    {
+        "question_id": "Q03",
+        "question": "What should you understand about AWS services instead of memorizing them?",
+        "expected_answer": "Understand the problems that AWS services solve and how the services connect together.",
+        "relevant_chunks": [
+            1,
+            2,
+            176,
+            177
+        ],
+        "relevant_timestamps": [
+            [
+                9.76,
+                24.88
+            ],
+            [
+                23.12,
+                34.96
+            ],
+            [
+                1752.96,
+                1763.52
+            ],
+            [
+                1761.44,
+                1772.72
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "AWS learning"
+    },
+    {
+        "question_id": "Q04",
+        "question": "What should you be prepared to justify when choosing an AWS service for an architecture?",
+        "expected_answer": "You should be able to explain what problem the service solves and why you chose it over alternatives.",
+        "relevant_chunks": [
+            177
+        ],
+        "relevant_timestamps": [
+            [
+                1761.44,
+                1772.72
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "AWS architecture"
+    },
+    {
+        "question_id": "Q05",
+        "question": "How many years of experience does the speaker say he has in technology?",
+        "expected_answer": "More than 11 years of experience.",
+        "relevant_chunks": [
+            3
+        ],
+        "relevant_timestamps": [
+            [
+                33.52,
+                44.0
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "Speaker background"
+    },
+    {
+        "question_id": "Q06",
+        "question": "What is the purpose of DNS when a customer visits a website?",
+        "expected_answer": "DNS translates a website domain name into an IP address so the browser can locate the server.",
+        "relevant_chunks": [
+            15,
+            16
+        ],
+        "relevant_timestamps": [
+            [
+                162.32,
+                177.84
+            ],
+            [
+                175.04,
+                189.52
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "DNS"
+    },
+    {
+        "question_id": "Q07",
+        "question": "What is the difference between static and dynamic content?",
+        "expected_answer": "Static content is the same for every visitor, such as images and layouts. Dynamic content varies by user and requires real-time processing.",
+        "relevant_chunks": [
+            22,
+            23,
+            24
+        ],
+        "relevant_timestamps": [
+            [
+                240.8,
+                254.24
+            ],
+            [
+                252.16,
+                266.16
+            ],
+            [
+                263.52,
+                276.88
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "Web architecture"
+    },
+    {
+        "question_id": "Q08",
+        "question": "Why are static files stored in Amazon S3 instead of being served directly by application servers?",
+        "expected_answer": "Storing static files in S3 prevents application servers from wasting resources delivering identical files to every visitor.",
+        "relevant_chunks": [
+            25,
+            26,
+            27,
+            28
+        ],
+        "relevant_timestamps": [
+            [
+                274.8,
+                287.28
+            ],
+            [
+                284.88,
+                296.56
+            ],
+            [
+                294.56,
+                307.36
+            ],
+            [
+                305.2,
+                318.48
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "Amazon S3"
+    },
+    {
+        "question_id": "Q09",
+        "question": "What problem does CloudFront solve when users access content from different geographical locations?",
+        "expected_answer": "CloudFront delivers content from locations closer to users, reducing latency and improving loading speed.",
+        "relevant_chunks": [
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            40,
+            41,
+            42,
+            43,
+            168
+        ],
+        "relevant_timestamps": [
+            [
+                347.6,
+                359.76
+            ],
+            [
+                357.2,
+                367.36
+            ],
+            [
+                365.92,
+                378.48
+            ],
+            [
+                376.0,
+                389.44
+            ],
+            [
+                387.52,
+                398.72
+            ],
+            [
+                397.52,
+                409.28
+            ],
+            [
+                407.28,
+                420.32
+            ],
+            [
+                428.72,
+                439.52
+            ],
+            [
+                438.0,
+                448.32
+            ],
+            [
+                446.72,
+                457.68
+            ],
+            [
+                455.52,
+                467.04
+            ],
+            [
+                1678.88,
+                1689.76
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "Amazon CloudFront"
+    },
+    {
+        "question_id": "Q10",
+        "question": "What is caching in CloudFront, and how does it improve subsequent requests?",
+        "expected_answer": "CloudFront stores a copy of files at an edge location after retrieving them from S3, allowing subsequent nearby requests to receive those files without another trip to the S3 region.",
+        "relevant_chunks": [
+            38,
+            39,
+            40
+        ],
+        "relevant_timestamps": [
+            [
+                407.28,
+                420.32
+            ],
+            [
+                418.08,
+                431.12
+            ],
+            [
+                428.72,
+                439.52
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "Amazon CloudFront"
+    },
+    {
+        "question_id": "Q11",
+        "question": "Why do requests for dynamic content need to reach application servers?",
+        "expected_answer": "Dynamic content is specific to each customer and requires application servers to process current information and data.",
+        "relevant_chunks": [
+            44,
+            45,
+            46,
+            77
+        ],
+        "relevant_timestamps": [
+            [
+                465.2,
+                478.96
+            ],
+            [
+                476.08,
+                487.84
+            ],
+            [
+                486.32,
+                498.64
+            ],
+            [
+                787.68,
+                799.52
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "Application servers"
+    },
+    {
+        "question_id": "Q12",
+        "question": "Why shouldn't application servers be directly exposed to the internet?",
+        "expected_answer": "Direct exposure increases the risk of attackers accessing backend systems containing sensitive customer information and payment details.",
+        "relevant_chunks": [
+            47,
+            48
+        ],
+        "relevant_timestamps": [
+            [
+                496.08,
+                508.96
+            ],
+            [
+                506.72,
+                519.04
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "AWS security"
+    },
+    {
+        "question_id": "Q13",
+        "question": "What is a VPC in AWS?",
+        "expected_answer": "A VPC is an isolated private network within AWS where you control network access and communication.",
+        "relevant_chunks": [
+            49,
+            50
+        ],
+        "relevant_timestamps": [
+            [
+                517.12,
+                531.12
+            ],
+            [
+                529.04,
+                542.64
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "Amazon VPC"
+    },
+    {
+        "question_id": "Q14",
+        "question": "What is the purpose of subnets within a VPC?",
+        "expected_answer": "Subnets organize a VPC into separate network sections with different access configurations.",
+        "relevant_chunks": [
+            51
+        ],
+        "relevant_timestamps": [
+            [
+                540.96,
+                553.84
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "Amazon VPC"
+    },
+    {
+        "question_id": "Q15",
+        "question": "What is the difference between public and private subnets?",
+        "expected_answer": "Public subnets have a route to the internet through an internet gateway and can host resources that receive internet traffic. Private subnets have no direct route from the internet and host resources such as application servers and databases.",
+        "relevant_chunks": [
+            52,
+            53
+        ],
+        "relevant_timestamps": [
+            [
+                551.92,
+                563.44
+            ],
+            [
+                561.6,
+                572.4
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "Amazon VPC"
+    },
+    {
+        "question_id": "Q16",
+        "question": "What is the exact monthly cost of running the ticketing platform on AWS?",
+        "expected_answer": "The video does not provide the exact monthly cost of running the ticketing platform.",
+        "relevant_chunks": [],
+        "relevant_timestamps": [],
+        "answerability": "related_but_unanswered",
+        "category": "AWS pricing"
+    },
+    {
+        "question_id": "Q17",
+        "question": "What is the exact pricing of AWS Lambda per million requests?",
+        "expected_answer": "The video discusses AWS Lambda but does not provide its pricing per million requests.",
+        "relevant_chunks": [],
+        "relevant_timestamps": [],
+        "answerability": "related_but_unanswered",
+        "category": "AWS pricing"
+    },
+    {
+        "question_id": "Q18",
+        "question": "Who won the FIFA World Cup in 2022?",
+        "expected_answer": "The video does not contain information about the FIFA World Cup.",
+        "relevant_chunks": [],
+        "relevant_timestamps": [],
+        "answerability": "out_of_scope",
+        "category": "General knowledge"
+    },
+    {
+        "question_id": "Q19",
+        "question": "How does Kubernetes manage container orchestration across multiple nodes?",
+        "expected_answer": "The video does not explain Kubernetes container orchestration.",
+        "relevant_chunks": [],
+        "relevant_timestamps": [],
+        "answerability": "out_of_scope",
+        "category": "Kubernetes"
+    },
+    {
+        "question_id": "Q20",
+        "question": "What is the capital city of Japan?",
+        "expected_answer": "The video does not contain information about the capital city of Japan.",
+        "relevant_chunks": [],
+        "relevant_timestamps": [],
+        "answerability": "out_of_scope",
+        "category": "General knowledge"
+    }
+]

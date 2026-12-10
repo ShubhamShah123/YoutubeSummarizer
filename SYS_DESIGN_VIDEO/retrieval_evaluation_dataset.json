@@ -1,0 +1,447 @@
+[
+    {
+        "question_id": "Q01",
+        "question": "What is the role of a client in client-server architecture?",
+        "expected_answer": "The client provides the user interface through which users search for concerts and book tickets.",
+        "relevant_chunks": [
+            7,
+            8
+        ],
+        "relevant_timestamps": [
+            [
+                82.0,
+                95.92
+            ],
+            [
+                93.08,
+                108.4
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "Client-Server Architecture"
+    },
+    {
+        "question_id": "Q02",
+        "question": "What is the role of a server in client-server architecture?",
+        "expected_answer": "The server processes client requests, applies business logic, and communicates with databases.",
+        "relevant_chunks": [
+            7,
+            8
+        ],
+        "relevant_timestamps": [
+            [
+                82.0,
+                95.92
+            ],
+            [
+                93.08,
+                108.4
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "Client-Server Architecture"
+    },
+    {
+        "question_id": "Q03",
+        "question": "What is the role of DNS?",
+        "expected_answer": "DNS translates a domain name into the IP address of the server.",
+        "relevant_chunks": [
+            9,
+            10,
+            14
+        ],
+        "relevant_timestamps": [
+            [
+                105.64,
+                120.76
+            ],
+            [
+                118.12,
+                132.52
+            ],
+            [
+                168.76,
+                182.44
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "Networking"
+    },
+    {
+        "question_id": "Q04",
+        "question": "What is the difference between HTTP and HTTPS?",
+        "expected_answer": "HTTPS encrypts communication using TLS, while HTTP does not provide that encryption.",
+        "relevant_chunks": [
+            25,
+            26
+        ],
+        "relevant_timestamps": [
+            [
+                306.72,
+                323.68
+            ],
+            [
+                320.84,
+                337.12
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "Networking"
+    },
+    {
+        "question_id": "Q05",
+        "question": "What is a REST API, and how is it used in the ticket-booking application?",
+        "expected_answer": "A REST API allows the client and server to communicate through HTTP requests to perform operations such as searching concerts and booking tickets.",
+        "relevant_chunks": [
+            27,
+            28,
+            29
+        ],
+        "relevant_timestamps": [
+            [
+                333.56,
+                350.36
+            ],
+            [
+                348.28,
+                363.76
+            ],
+            [
+                361.08,
+                376.36
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "API Design"
+    },
+    {
+        "question_id": "Q06",
+        "question": "What are WebSockets, and why might the application use them?",
+        "expected_answer": "WebSockets enable persistent, two-way communication for sending real-time ticket availability updates.",
+        "relevant_chunks": [
+            31,
+            33,
+            34,
+            35
+        ],
+        "relevant_timestamps": [
+            [
+                385.32,
+                400.2
+            ],
+            [
+                409.44,
+                424.08
+            ],
+            [
+                422.24,
+                435.72
+            ],
+            [
+                433.6,
+                449.2
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "Communication Protocols"
+    },
+    {
+        "question_id": "Q07",
+        "question": "What is the difference between synchronous and asynchronous communication?",
+        "expected_answer": "Synchronous communication waits for a response, whereas asynchronous communication allows processing to continue without waiting.",
+        "relevant_chunks": [
+            80,
+            81
+        ],
+        "relevant_timestamps": [
+            [
+                978.32,
+                991.72
+            ],
+            [
+                989.6,
+                1003.96
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "Communication Patterns"
+    },
+    {
+        "question_id": "Q08",
+        "question": "What is the difference between SQL and NoSQL databases?",
+        "expected_answer": "SQL databases use structured, relational tables, while NoSQL databases support flexible data models such as documents and key-value pairs.",
+        "relevant_chunks": [
+            40,
+            42,
+            43,
+            44
+        ],
+        "relevant_timestamps": [
+            [
+                494.0,
+                511.28
+            ],
+            [
+                523.08,
+                539.08
+            ],
+            [
+                536.52,
+                550.28
+            ],
+            [
+                547.56,
+                562.6
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "Databases"
+    },
+    {
+        "question_id": "Q09",
+        "question": "\tWhat does ACID stand for in database transactions?",
+        "expected_answer": "ACID stands for Atomicity, Consistency, Isolation, and Durability, which help ensure reliable transactions.",
+        "relevant_chunks": [
+            40,
+            41
+        ],
+        "relevant_timestamps": [
+            [
+                494.0,
+                511.28
+            ],
+            [
+                507.88,
+                525.96
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "Database Transaction"
+    },
+    {
+        "question_id": "Q10",
+        "question": "What is latency in a system?",
+        "expected_answer": "Latency is the time taken for a request to travel through a system and receive a response.",
+        "relevant_chunks": [
+            46,
+            47
+        ],
+        "relevant_timestamps": [
+            [
+                573.08,
+                586.96
+            ],
+            [
+                584.36,
+                598.44
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "System Performance"
+    },
+    {
+        "question_id": "Q11",
+        "question": "What is a load balancer, and why is it needed?",
+        "expected_answer": "A load balancer distributes incoming requests across multiple servers to prevent any single server from becoming overloaded.",
+        "relevant_chunks": [
+            57,
+            58,
+            59,
+            60
+        ],
+        "relevant_timestamps": [
+            [
+                704.0,
+                717.4
+            ],
+            [
+                714.8,
+                730.52
+            ],
+            [
+                727.76,
+                741.84
+            ],
+            [
+                739.24,
+                753.92
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "Scalability"
+    },
+    {
+        "question_id": "Q12",
+        "question": "What is database indexing, and how does it help improve query performance?",
+        "expected_answer": "An index helps the database find records faster without scanning the entire table.",
+        "relevant_chunks": [
+            62,
+            63,
+            64,
+            65,
+            66
+        ],
+        "relevant_timestamps": [
+            [
+                763.88,
+                777.56
+            ],
+            [
+                775.48,
+                789.88
+            ],
+            [
+                787.48,
+                801.76
+            ],
+            [
+                799.4,
+                812.96
+            ],
+            [
+                810.88,
+                824.8
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "Database Optimization"
+    },
+    {
+        "question_id": "Q13",
+        "question": "What is caching, and why is it useful in an application?",
+        "expected_answer": "Caching stores frequently accessed data temporarily so it can be retrieved faster and reduce database load.",
+        "relevant_chunks": [
+            67,
+            68,
+            69
+        ],
+        "relevant_timestamps": [
+            [
+                822.52,
+                836.12
+            ],
+            [
+                833.88,
+                849.0
+            ],
+            [
+                846.24,
+                860.8
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "Performance Optimization."
+    },
+    {
+        "question_id": "Q14",
+        "question": "What is the difference between database replication and sharding?",
+        "expected_answer": "Replication creates copies of data across databases, while sharding splits data across multiple databases.",
+        "relevant_chunks": [
+            78,
+            79,
+            80,
+            81,
+            84,
+            85
+        ],
+        "relevant_timestamps": [
+            [
+                953.88,
+                968.72
+            ],
+            [
+                966.32,
+                980.8
+            ],
+            [
+                978.32,
+                991.72
+            ],
+            [
+                989.6,
+                1003.96
+            ],
+            [
+                1025.0,
+                1040.08
+            ],
+            [
+                1037.72,
+                1052.0
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "Database Scaling"
+    },
+    {
+        "question_id": "Q15",
+        "question": "What is a message queue, and how can it help process tasks in the background?",
+        "expected_answer": "A message queue stores tasks for background workers to process without blocking the main application request.",
+        "relevant_chunks": [
+            114,
+            115,
+            116
+        ],
+        "relevant_timestamps": [
+            [
+                1380.16,
+                1392.4
+            ],
+            [
+                1390.2,
+                1403.96
+            ],
+            [
+                1401.6,
+                1415.88
+            ]
+        ],
+        "answerability": "answerable",
+        "category": "Asynchronous Processing"
+    },
+    {
+        "question_id": "Q16",
+        "question": "How does the application authenticate users and securely store their passwords?",
+        "expected_answer": "The video does not provide the exact methodology of users authentication.",
+        "relevant_chunks": [],
+        "relevant_timestamps": [],
+        "answerability": "related_but_unanswered",
+        "category": "Authenticaion and Security."
+    },
+    {
+        "question_id": "Q17",
+        "question": "\tWhich cloud provider and server infrastructure does the concert ticket-booking application use in production?",
+        "expected_answer": "The video discusses servers, scaling, and cloud auto-scaling but never specifies an actual cloud provider or production infrastructure.",
+        "relevant_chunks": [],
+        "relevant_timestamps": [],
+        "answerability": "related_but_unanswered",
+        "category": "Cloud Infrastructure and Deployment"
+    },
+    {
+        "question_id": "Q18",
+        "question": "What is the difference between supervised and unsupervised machine learning?",
+        "expected_answer": "The video does not contain information about Machine Learning.",
+        "relevant_chunks": [],
+        "relevant_timestamps": [],
+        "answerability": "out_of_scope",
+        "category": "Machine Learning"
+    },
+    {
+        "question_id": "Q19",
+        "question": "How does React's Virtual DOM work, and how does it improve rendering performance",
+        "expected_answer": "The video does not cover frontend framewords or rendering mechanisms.",
+        "relevant_chunks": [],
+        "relevant_timestamps": [],
+        "answerability": "out_of_scope",
+        "category": "Frontend Development"
+    },
+    {
+        "question_id": "Q20",
+        "question": "What is the difference between TCP and UDP, and when should each protocol be used?",
+        "expected_answer": "Although the video discusses HTTP and WebSockets, it does not explain TCP versus UDP.",
+        "relevant_chunks": [],
+        "relevant_timestamps": [],
+        "answerability": "out_of_scope",
+        "category": "Networking Protocols"
+    }
+]
