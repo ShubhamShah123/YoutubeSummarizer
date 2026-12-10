@@ -4,6 +4,8 @@ Lib/
 Scripts/
 share/
 pyvenv.cfg
+.ipynb_checkpoints
+cache/
 
 # Python cache files
 __pycache__/
@@ -14,3 +16,5 @@ __pycache__/
 # Environment variables
 .env
 .env.*
+.venv/
+venv/
