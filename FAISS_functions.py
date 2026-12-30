@@ -1,4 +1,7 @@
 import os
+
+from pathlib import Path
+
 from langchain_community.vectorstores import FAISS
 from langchain_core.prompts import PromptTemplate
 from langchain_core.output_parsers import StrOutputParser
@@ -6,35 +9,13 @@ print("[+] FAISS Functions libraries imported!")
 
 processed_transcript = ""
 
-CACHE_DIR = "./cache"
+PROJECT_ROOT = Path(__file__).resolve().parent
+FAISS_CACHE_DIR = PROJECT_ROOT / "data" / "faiss_indexes"
 
-
+FAISS_CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
 def get_faiss_index_path(video_id, size=None):
-	if size:
-		return os.path.join(CACHE_DIR, f"{video_id}_faiss_index_{size}_chunks")
-	else:
-		return os.path.join(CACHE_DIR, f"{video_id}_faiss_index")
-
-
-# def create_faiss_index(chunks, embedding_model, video_id=None):
-# 	"""Creates a FAISS index from chunks. Saves to disk if video_id is given.
-# 	   Loads from disk on subsequent calls for the same video."""
-# 	if video_id:
-# 		index_path = get_faiss_index_path(video_id)
-# 		if os.path.exists(index_path):
-# 			print(f"[+] Loading FAISS index from cache: {index_path}")
-# 			return FAISS.load_local(index_path, embedding_model, allow_dangerous_deserialization=True)
-
-# 	print("[+] Creating FAISS Index...")
-# 	# faiss_index = FAISS.from_texts(chunks, embedding_model)
-# 	faiss_index = FAISS.from_documents(chunks, embedding_model)
-
-# 	if video_id:
-# 		faiss_index.save_local(index_path)
-# 		print(f"[+] FAISS index saved to: {index_path}")
-
-# 	return faiss_index
+	return str(FAISS_CACHE_DIR / f"{video_id}_{size}_chunks") if size else str(FAISS_CACHE_DIR / video_id)
 
 def create_faiss_index(chunks, embedding_model, video_id=None, size=None):
 	"""Creates a FAISS index from chunks. Saves to disk if video_id is given.
@@ -98,6 +79,35 @@ def create_summary_chain(llm, prompt):
 # 	relevant_context = faiss_index.similarity_search(query, k=k)
 # 	return relevant_context
 
+def retrieve_evaluation_context(question, faiss_index, k=5):
+    print("[+] Retrieve evaluation context ...")
+    results = faiss_index.similarity_search_with_score(question, k=k)
+
+    context_parts = []
+    retrieved_metadata = []
+
+    for rank, (doc, score) in enumerate(results, start=1):
+        start = doc.metadata["start"]
+        end = doc.metadata["end"]
+
+        context_parts.append(
+            f"[Timestamp: {format_timestamp(start)} - "
+    		f"{format_timestamp(end)}]\n"
+    		f"{doc.page_content}"
+        )
+
+        retrieved_metadata.append({
+            "rank": rank,
+            "score": float(score),
+            "start": start,
+            "end": end,
+            "content": doc.page_content
+        })
+
+    context = "\n\n".join(context_parts)
+
+    return context, retrieved_metadata
+    
 def retrieve(query, faiss_index, k=7):
 	print("[+] Retrieve function...")
 	results = faiss_index.similarity_search_with_score(query, k=k)
@@ -157,6 +167,21 @@ def generate_answer(question, faiss_index, qa_chain, k=7):
 	})
 	return answer
 
+def generate_evaluation_answer(question, faiss_index, qa_chain, k=5):
+    print("[+] Generate evaluation answer...")
+    context, retrieved_metadata = retrieve_evaluation_context(
+        question=question,
+        faiss_index=faiss_index,
+        k=k
+    )
+
+    answer = qa_chain.invoke({
+        "context": context,
+        "question": question
+    })
+
+    return answer, context, retrieved_metadata
+
 def format_timestamp(seconds):
 	total_seconds = int(seconds)
 
@@ -167,3 +192,34 @@ def format_timestamp(seconds):
 		return f"{hours:02d}:{minutes:02d}:{secs:02d}"
 
 	return f"{minutes:02d}:{secs:02d}"
+
+
+def retrieve_evaluation_context(question, faiss_index, k=5):
+    print("[+] Retrieve evaluation context ...")
+
+    results = faiss_index.similarity_search_with_score(question, k=k)
+
+    context_parts = []
+    retrieved_metadata = []
+
+    for rank, (doc, score) in enumerate(results, start=1):
+        start = doc.metadata["start"]
+        end = doc.metadata["end"]
+
+        context_parts.append(
+            f"[Timestamp: {format_timestamp(start)} - "
+            f"{format_timestamp(end)}]\n"
+            f"{doc.page_content}"
+        )
+
+        retrieved_metadata.append({
+            "rank": rank,
+            "score": float(score),
+            "start": start,
+            "end": end,
+            "content": doc.page_content
+        })
+
+    context = "\n\n".join(context_parts)
+
+    return context, retrieved_metadata

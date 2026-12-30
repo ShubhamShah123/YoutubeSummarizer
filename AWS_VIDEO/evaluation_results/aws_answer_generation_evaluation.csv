@@ -1,0 +1,141 @@
+question_id,question,expected_answer,generated_answer,answerability,retrieved_context,correctness,faithfulness,relevance,completeness,abstention_correct,hallucination,unsupported_claims,notes,total_score,max_score,quality_percentage
+Q01,How many AWS services handle most of what companies use?,Approximately 15 to 25 AWS services handle the vast majority of what companies use.,"Approximately 15 to 25 AWS services handle the vast majority of what companies use to build their cloud infrastructure [00:09 - 00:24]. While AWS has over 200 services, trying to learn every single one can be overwhelming [00:00 - 00:13].",answerable,"[Timestamp: 00:09 - 00:24]
+truth is in the real world, 15 to 25 AWS services handle the vast majority of what companies actually use to build their cloud infrastructure. And once you understand what these services are and
+
+[Timestamp: 00:00 - 00:13]
+AWS has over 200 services and if you're trying to learn each and every single one, you'll be left more overwhelmed and more confused than when you started. The
+
+[Timestamp: 29:04 - 29:14]
+health of the entire system and the whole thing is built and managed with infrastructures code. Now the biggest thing that I want you to take away from this you don't learn AWS by memorizing
+
+[Timestamp: 29:21 - 29:32]
+architecture be prepared to justify what problem that it solves and why you've chosen it over alternatives. And once you start thinking about AWS in this way as problems and services that help solve
+
+[Timestamp: 21:50 - 22:03]
+VPC. So this is the trade-off pattern that you'll see constantly in AWS. EC2 is for the work that runs continuously and needs a full server environment. Lambda is for short task that fire when",2,2,2,2,,False,False,"Accurate, relevant, complete, and fully supported.",8,8,100.0
+Q03,What should you understand about AWS services instead of memorizing them?,Understand the problems that AWS services solve and how the services connect together.,"You should understand the problems AWS services solve and why they are chosen over alternatives, rather than memorizing them [29:21 - 29:32]. Focus on the 15 to 25 core AWS services that are used for the majority of cloud infrastructure needs [00:09 - 00:24].",answerable,"[Timestamp: 00:00 - 00:13]
+AWS has over 200 services and if you're trying to learn each and every single one, you'll be left more overwhelmed and more confused than when you started. The
+
+[Timestamp: 29:04 - 29:14]
+health of the entire system and the whole thing is built and managed with infrastructures code. Now the biggest thing that I want you to take away from this you don't learn AWS by memorizing
+
+[Timestamp: 29:21 - 29:32]
+architecture be prepared to justify what problem that it solves and why you've chosen it over alternatives. And once you start thinking about AWS in this way as problems and services that help solve
+
+[Timestamp: 14:52 - 15:06]
+data like this, you store it in what's called a relational database, which basically a database that stores data in tables. And in AWS, that service is RDS, relational database service. The easiest
+
+[Timestamp: 00:09 - 00:24]
+truth is in the real world, 15 to 25 AWS services handle the vast majority of what companies actually use to build their cloud infrastructure. And once you understand what these services are and",2,2,2,1,,False,False,Omits how AWS services connect together.,7,8,87.5
+Q06,What is the purpose of DNS when a customer visits a website?,DNS translates a website domain name into an IP address so the browser can locate the server.,"When a customer visits a website, their browser asks DNS, the domain name system, for the IP address of the website. The DNS then provides the actual IP address. [02:55 - 03:09]",answerable,"[Timestamp: 03:18 - 03:30]
+cached by the browser, the device that they're using or even the internet provider. So, Route 53 might not even be contacted on every single visit, but it is the service behind the DNS record
+
+[Timestamp: 02:55 - 03:09]
+DNS, domain name system. The browser will ask DNS, where is life tickets.com? and the DNS comes back with the actual IP address. The adabus service that handles this for us is root 53. We
+
+[Timestamp: 03:07 - 03:19]
+register our website name there, tell it which address to point to and when DNS needs to resolve our domain, but route 53 gives back the right destinations. Sometimes that answer may already be
+
+[Timestamp: 07:45 - 07:58]
+number three. What happens next when a customer starts actually using our website platform live.com? The customer starts browsing. They tap on an artist, filter by city, scroll through upcoming
+
+[Timestamp: 13:27 - 13:39]
+that the customer's browser can't reach them directly. The only way traffic gets to them is through the load balancer and this is intentional. You don't want your application servers exposed to the",2,2,2,2,,False,False,Correct explanation of DNS resolution.,8,8,100.0
+Q08,Why are static files stored in Amazon S3 instead of being served directly by application servers?,Storing static files in S3 prevents application servers from wasting resources delivering identical files to every visitor.,"Static files are stored in S3 because it's a cheap and fast storage solution [04:34 - 04:47]. This allows them to be served from nearby edge locations, making pages load faster for users worldwide [07:35 - 07:47, 27:58 - 28:09]. In contrast, dynamic content, which requires processing, remains on the application servers [04:34 - 04:47].",answerable,"[Timestamp: 04:54 - 05:07]
+onwards when the customer starts actually doing things like browsing events and buying tickets. For now, let's handle the static files first. These go into S3. S3 stands for simple
+
+[Timestamp: 07:35 - 07:47]
+everywhere. But it means the files people are actually requesting can be served from nearby edge locations instead of constantly going back to our S3 bucket. Which brings me to step
+
+[Timestamp: 05:16 - 05:29]
+S3 once and then they're available whenever someone needs them. But there is an issue here. We've stored our files in S3 and that's great. But S3 stores them in one region. It's still highly
+
+[Timestamp: 27:58 - 28:09]
+CloudFront delivers the static files from the nearest edge location, pulling them from S3. The page loads fast wherever they are in the world. Step three, they start browsing events. The
+
+[Timestamp: 04:34 - 04:47]
+separately. The static files get stored somewhere cheap and fast. The dynamic content stays within our application servers because that's real processing work. The reason that we split them is",1,1,2,1,,False,False,Misses the central point about reducing application-server workload.,5,8,62.5
+Q10,"What is caching in CloudFront, and how does it improve subsequent requests?","CloudFront stores a copy of files at an edge location after retrieving them from S3, allowing subsequent nearby requests to receive those files without another trip to the S3 region.","CloudFront caches static files from S3 in the nearest edge location, allowing for faster page loads for users worldwide [27:58 - 28:09]. When a customer in a new region makes a request, CloudFront retrieves the files from the S3 bucket and sends them to that region's edge location [06:47 - 07:00]. This ensures that subsequent requests from that region can be served directly from the edge location, improving performance [06:37 - 06:49].",answerable,"[Timestamp: 27:58 - 28:09]
+CloudFront delivers the static files from the nearest edge location, pulling them from S3. The page loads fast wherever they are in the world. Step three, they start browsing events. The
+
+[Timestamp: 06:47 - 07:00]
+nearest edge location in Japan. The files aren't there yet because this is the first request from that area. So CloudFront reaches back to our S3 bucket in London, grabs the files, sends them
+
+[Timestamp: 27:48 - 28:00]
+built and maintained. So with that in mind, here is a full customer journey. Step one, the customer types in our URL address. Route 53 resolves a domain and points them to CloudFront. Step two,
+
+[Timestamp: 06:37 - 06:49]
+actually need them. When we put CloudFront in front of S3, this is what happens. The first customer, let's say in Tokyo, visits our platform, lifetickers.com. Their request hits the
+
+[Timestamp: 06:05 - 06:18]
+you'll see throughout this whole video. Every technical decision that we make has a direct business impact. And this is where we can use something like CloudFront. CloudFront is AWS's content",2,2,2,2,,False,False,Correct explanation of CloudFront caching.,8,8,100.0
+Q13,What is a VPC in AWS?,A VPC is an isolated private network within AWS where you control network access and communication.,"A VPC, or virtual private cloud, is your own isolated network within AWS [08:37 - 08:51].",answerable,"[Timestamp: 08:37 - 08:51]
+all of our inner components. That's our VPC, which stands for a virtual private cloud. A VPC is our own isolate network inside AWS. The way that I think about it is like this. AWS is a massive shared
+
+[Timestamp: 21:50 - 22:03]
+VPC. So this is the trade-off pattern that you'll see constantly in AWS. EC2 is for the work that runs continuously and needs a full server environment. Lambda is for short task that fire when
+
+[Timestamp: 21:38 - 21:53]
+ADS managed services like SQS, DynamoB, and SCS through AWS service APIs. So it can usually run outside the VPC. If it needed to talk directly to our private database, we can then attach it to the
+
+[Timestamp: 21:28 - 21:41]
+side of diagram outside of the VPC. Lambda doesn't need to be attached to our VPC unless it needs to access private VPC resources like RDS. Now in this flow, Lambda is mainly talking to
+
+[Timestamp: 25:32 - 25:43]
+secure outbound path. And the most common one is called VPC endpoints, which lets your servers talk to ADS services without the traffic ever leaving AWS network. The key idea here",2,2,2,1,,False,False,Correct VPC definition but omits network-access control.,7,8,87.5
+Q15,What is the difference between public and private subnets?,Public subnets have a route to the internet through an internet gateway and can host resources that receive internet traffic. Private subnets have no direct route from the internet and host resources such as application servers and databases.,"Public subnets have a route to the internet through an internet gateway, which is where resources like load balancers are placed [09:11 - 09:23]. Private subnets, on the other hand, are not directly accessible from the internet, but servers within them can still reach out to necessary services [25:41 - 25:52]. This means the internet cannot reach into a private subnet, but your servers can still securely access services they need [25:41 - 25:52]. For example, servers in private subnets can still access managed services like Dynabb, SQS, Lambda, and ECS without exposing the private subnet to the internet [25:20 - 25:33].",answerable,"[Timestamp: 09:11 - 09:23]
+subnets are subnets that have a route out to the internet through the internet gateway. That's where we place things that we need to receive internet traffic like a load balances. Private subnets
+
+[Timestamp: 09:00 - 09:13]
+get to it. You set the rules for what's allowed in and what stays out. Now, inside the VPC, we don't just throw everything into one space. We organize it into sections called subnets. Public
+
+[Timestamp: 25:41 - 25:52]
+is simple. Private doesn't mean cut off. It means the internet can't reach in, but our servers can still securely reach out to the services that they need. Every connection on this diagram has
+
+[Timestamp: 11:03 - 11:15]
+public subnets in different availability zones. That's not just a nice to have. For an application load balancer, AWS expects subnets from at least two availability zones. So, if one data
+
+[Timestamp: 25:20 - 25:33]
+managed services like Dynabb, SQS, Lambda, and ECS, our servers still need a way to reach those, but we don't open up our private subnet to the internet to make that happen. AWS gives us our",2,2,2,2,,False,False,Correct subnet distinction; minor transcription artifact.,8,8,100.0
+Q16,What is the exact monthly cost of running the ticketing platform on AWS?,The video does not provide the exact monthly cost of running the ticketing platform.,The provided context does not contain information about the exact monthly cost of running the ticketing platform on AWS.,related_but_unanswered,"[Timestamp: 02:21 - 02:33]
+ticket platform is running on computers that we're renting from AWS. These computers sit inside a data center, which is basically a massive building full of powerful machines. And every one
+
+[Timestamp: 00:53 - 01:06]
+application a live event ticket platform for concerts, festivals and sport events and break down exactly how it would work on AWS. The reason that I chose a ticket
+
+[Timestamp: 00:00 - 00:13]
+AWS has over 200 services and if you're trying to learn each and every single one, you'll be left more overwhelmed and more confused than when you started. The
+
+[Timestamp: 01:04 - 01:19]
+platform is because it forces you to understand AWS properly. Imagine what happens when your favorite or major artist drops a tour. You don't get normal traffic. You get millions of
+
+[Timestamp: 00:09 - 00:24]
+truth is in the real world, 15 to 25 AWS services handle the vast majority of what companies actually use to build their cloud infrastructure. And once you understand what these services are and",2,2,2,2,True,False,False,Correctly abstains from an unanswerable question.,8,8,100.0
+Q18,Who won the FIFA World Cup in 2022?,The video does not contain information about the FIFA World Cup.,The provided video context does not contain information about who won the FIFA World Cup in 2022.,out_of_scope,"[Timestamp: 29:39 - 29:42]
+you. Go and become undeniable.
+
+[Timestamp: 20:08 - 20:20]
+details, the event's name, the seats, and the price, format it into an email, send it a couple of seconds of work, and that it's finished. Now, our E2 servers could handle this, but we'll be piling
+
+[Timestamp: 09:38 - 09:49]
+because we're getting results virtually every single week. Gossin got hired as a cloud engineer after six weeks with us. Matt went from IT help desk there as a systems engineer at AWS. Rob went from
+
+[Timestamp: 23:56 - 24:07]
+from the internet. They have to go through the path that we designed. And even if one layer is compromised, we can still limit the blast radius with database credentials, IM permissions,
+
+[Timestamp: 14:32 - 14:45]
+instances and now the server needs to pull up everything about that event. It needs to get that data from somewhere and that somewhere is our database. The server needs to find details for this",2,2,2,2,True,False,False,Correctly abstains from an out-of-scope question.,8,8,100.0
+Q19,How does Kubernetes manage container orchestration across multiple nodes?,The video does not explain Kubernetes container orchestration.,This question cannot be answered from the given video context. The context mentions containers and services but does not explain how Kubernetes manages container orchestration.,out_of_scope,"[Timestamp: 14:11 - 14:24]
+package, deploy, and scale consistently across environments. You could absolutely run this ticketing platform in containers, but for this beginner architecture, ESU autoscaling is way
+
+[Timestamp: 22:35 - 22:46]
+woven into every single one of them. Every time that we set up a service, we configure its permissions, locking down its access, and connecting it to the monitoring at the same time. But if I've
+
+[Timestamp: 24:15 - 24:26]
+what each service is actually allowed to do once it's connected. Think of it like key cards in a building. Every service gets a key card, and that key card only opens the specific doors that it needs
+
+[Timestamp: 19:48 - 20:00]
+independent. One can go down without affecting the other. That separation is called decoupling and is one of the most important design decisions in cloud architecture. Now then, our customer
+
+[Timestamp: 08:37 - 08:51]
+all of our inner components. That's our VPC, which stands for a virtual private cloud. A VPC is our own isolate network inside AWS. The way that I think about it is like this. AWS is a massive shared",2,2,2,2,True,False,False,Correctly abstains from an out-of-scope question.,8,8,100.0

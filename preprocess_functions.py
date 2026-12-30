@@ -5,11 +5,16 @@ from youtube_transcript_api import YouTubeTranscriptApi
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_core.documents import Document
 
+from pathlib import Path
+
 print("[+] Preprocess Libraries imported!")
 
 ytt_api = YouTubeTranscriptApi()
 
-CACHE_DIR = "cache"
+PROJECT_ROOT = Path(__file__).resolve().parent
+TRANSCRIPT_CACHE_DIR = PROJECT_ROOT / "data" / "transcripts"
+
+TRANSCRIPT_CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def get_video_id(url):
@@ -64,10 +69,11 @@ def get_transcript(url):
 		return None
 
 	# --- Cache check ---
-	cache_path = os.path.join(CACHE_DIR, f"{video_id}_transcript.json")
+	# cache_path = os.path.join(CACHE_DIR, f"{video_id}_transcript.json")
+	cache_path = TRANSCRIPT_CACHE_DIR / f"{video_id}.json"
 
 	if os.path.exists(cache_path):
-		print(f"[+] Loading transcript from cache: {cache_path}")
+		print(f"[+] Loading transcript from cache: ./{cache_path.relative_to(PROJECT_ROOT).as_posix()}")
 
 		with open(cache_path, "r", encoding="utf-8") as f:
 			return json.load(f)
@@ -118,13 +124,12 @@ def get_transcript(url):
 		# Process and save transcript
 		processed = process(transcript)
 
-		os.makedirs(CACHE_DIR, exist_ok=True)
 
 		with open(cache_path, "w", encoding="utf-8") as f:
 			json.dump(processed, f, ensure_ascii=False, indent=2)
 			# f.write(processed)
 
-		print(f"[+] Transcript cached at: {cache_path}")
+		print(f"[+] Transcript cached at: ./{cache_path.relative_to(PROJECT_ROOT).as_posix()}")
 
 		return processed
 

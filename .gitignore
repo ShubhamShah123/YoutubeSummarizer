@@ -3,6 +3,7 @@ Include/
 Lib/
 Scripts/
 share/
+etc/
 pyvenv.cfg
 .ipynb_checkpoints
 cache/
@@ -18,3 +19,6 @@ __pycache__/
 .env.*
 .venv/
 venv/
+
+# Runtime data and generated vector stores
+data/
