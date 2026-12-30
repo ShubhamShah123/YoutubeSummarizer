@@ -235,30 +235,6 @@ YoutubeSummarizer/
 
 *This illustrates the backend's main organization; individual filenames may vary as the project evolves.*
 
-### Frontend
-
-The frontend is maintained in a separate Vite React + TypeScript project.
-
-```text
-youtubesummarize-website/
-│
-├── src/
-│   ├── components/
-│   │   ├── Chat.tsx
-│   │   ├── Details.tsx
-│   │   ├── Sidebar.tsx
-│   │   └── TopBar.tsx
-│   │
-│   ├── api.ts
-│   ├── types.ts
-│   ├── App.tsx
-│   └── App.css
-│
-├── public/
-├── package.json
-└── vite.config.ts
-```
-
 ## 🚀 Getting Started
 
 ### Prerequisites
